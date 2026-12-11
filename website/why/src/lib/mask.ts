@@ -1,6 +1,4 @@
-// The site runs a copy of the extension's masking engine (./engine, kept in
-// sync by tests/website-engine.test.js), so every example and the playground
-// show exactly what MailHush 2.0 does.
+// tests/website-engine.test.js keeps the playground's engine in sync with the extension.
 import { createMasker } from './engine/engine';
 import { detectors } from './engine/detectors';
 
@@ -42,5 +40,3 @@ export const makeMasker = ({
       })),
   } as Parameters<typeof createMasker>[0]);
 };
-
-export const mask = (text: string, options?: Parameters<typeof makeMasker>[0]) => makeMasker(options).mask(text);
