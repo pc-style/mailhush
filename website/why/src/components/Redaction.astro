@@ -68,7 +68,7 @@ import github from '../assets/GitHub-dark.svg?raw';
   header { width: min(89%, 1360px); margin: 0 auto; padding-top: 28px; justify-content: space-between; }
   nav { gap: 36px; font-size: 15px; font-weight: 700; }
   a { text-decoration: none; min-height: 44px; gap: 8px; }
-  nav span { width: 19px; display: flex; filter: brightness(0); }
+  nav span :global(svg) { display: block; width: 19px; height: 19px; filter: brightness(0); }
   .brand { font-size: 26px; font-weight: 800; letter-spacing: -.065em; }
   .brand i { display: flex; gap: 3px; background: var(--bg); padding: 5px 9px; rotate: -7deg; border-radius: 3px; }
   .brand i::before, .brand i::after { content: ''; width: 8px; height: 13px; border-radius: 50%; background: radial-gradient(ellipse 3px 4px at 65% 55%, black 90%, white); }

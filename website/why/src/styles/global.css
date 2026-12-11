@@ -26,7 +26,7 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   background: var(--bg);
@@ -79,15 +79,11 @@ code, kbd { font-family: var(--body); font-weight: 600; font-variant-numeric: ta
 .btn-ghost { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1.5px var(--line-2); }
 .btn-ghost:hover { box-shadow: inset 0 0 0 1.5px var(--text); }
 
-@keyframes land { from { opacity: 0; transform: translateY(26px) scale(1.02); } 40% { opacity: 1; } to { opacity: 1; transform: none; } }
 /* The redaction hit: a masked value punches in where the raw one was. */
 @keyframes punch { from { transform: scale(1.3); } to { transform: none; } }
-@keyframes squash { to { transform: scale(0.94, 1.04); opacity: 0.5; } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
-  .js .reveal, .js .reveal.in { opacity: 1; animation: none; }
 }
-@media print { .js .reveal { opacity: 1; animation: none; } }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

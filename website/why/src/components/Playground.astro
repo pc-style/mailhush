@@ -16,13 +16,13 @@ const startOn = new Set([...detectors.filter((d) => d.defaultEnabled).map((d) =>
 <section class="section" id="try" aria-labelledby="try-title">
   <div class="wrap">
     <header class="section-head">
-      <h2 id="try-title" class="section-title reveal">Try it on your own text</h2>
-      <p class="section-lede reveal">
+      <h2 id="try-title" class="section-title">Try it on your own text</h2>
+      <p class="section-lede">
         This box runs the extension's own masking engine, right here in your browser. Nothing you type leaves this page.
       </p>
     </header>
 
-    <div class="pg reveal">
+    <div class="pg">
       <div class="toolbar">
         <button class="switch" role="switch" aria-checked="true" id="pg-on">
           <span class="track"><span class="thumb"></span></span>
@@ -79,7 +79,8 @@ const startOn = new Set([...detectors.filter((d) => d.defaultEnabled).map((d) =>
   .segmented button { border: 0; background: none; color: var(--text-2); font: 600 14px/1 var(--body); padding: 9px 15px; border-radius: 4px; cursor: pointer; transition: background 0.12s, color 0.12s; }
   .segmented button[aria-checked='true'] { background: var(--text); color: var(--bg); }
 
-  .rule { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; }
+  .rule { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; max-width: 100%; }
+  .rule input { min-width: 0; }
   .rule-tag { font: 600 13px/1 var(--body); color: var(--text-3); }
   .rule input { width: 118px; height: 36px; padding: 0 10px; border-radius: 4px; border: 1.5px solid var(--line-2); background: var(--bg); color: var(--text); font: 600 14px var(--body); }
   .rule input:focus { outline: none; border-color: var(--mint); }
