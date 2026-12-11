@@ -1,0 +1,108 @@
+---
+import github from '../assets/GitHub-dark.svg?raw';
+---
+<section id="top">
+  <header>
+    <a href="#top" class="brand"><i aria-hidden="true"></i>MailHush</a>
+    <nav>
+      <a href="#try">Playground</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/pc-style/mailhush"><span set:html={github}/>GitHub ↗</a>
+    </nav>
+  </header>
+  <div class="intro">
+    <h1>My email is<span class="visually-hidden">…</span></h1>
+    <button class="sample" aria-expanded="false" aria-controls="address">
+      <span id="address" aria-hidden="true">jules@example.com</span>
+      <span class="strip" aria-hidden="true">
+        {[0,1,2,3,4,5,6].map(i => i === 3 ? (
+          <span class="eyes"><i></i><i></i></span>
+        ) : (
+          <svg viewBox="0 0 80 80" stroke="currentColor" stroke-width="14"><path d="M40 1V79M1 40H79M13 13L67 67M13 67L67 13"/></svg>
+        ))}
+      </span>
+      <span class="hint">
+        <svg viewBox="0 0 94 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M90 55Q32 67 9 7M4 27L8 5L29 15"/></svg>
+        <span>Click to reveal</span>
+      </span>
+    </button>
+    <p>MailHush hides emails, card numbers and API keys in your browser before they end up in a screenshot or screen share.</p>
+    <button class="btn open-download-modal">
+      <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+      Get MailHush free
+    </button>
+    <a href="#try" class="demo">Try your own text ↓</a>
+  </div>
+</section>
+
+<script>
+  const sample = document.querySelector<HTMLButtonElement>('.sample')!;
+  const hint = sample.querySelector('.hint span')!;
+  const address = document.getElementById('address')!;
+  const reveal = matchMedia('(pointer: coarse)').matches ? 'Tap to reveal' : 'Click to reveal';
+  hint.textContent = reveal;
+  sample.addEventListener('click', () => {
+    const visible = sample.getAttribute('aria-expanded') === 'true';
+    sample.setAttribute('aria-expanded', String(!visible));
+    address.setAttribute('aria-hidden', String(visible));
+    hint.textContent = visible ? reveal : 'Hide it again';
+  });
+
+  const eyes = sample.querySelector<HTMLElement>('.eyes')!;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  document.addEventListener('pointermove', event => {
+    if (reduce.matches || event.pointerType !== 'mouse') return;
+    const rect = eyes.getBoundingClientRect();
+    const x = event.clientX - rect.left - rect.width / 2;
+    const y = event.clientY - rect.top - rect.height / 2;
+    const distance = Math.max(100, Math.hypot(x, y));
+    eyes.style.setProperty('--x', `${x / distance * 45}%`);
+    eyes.style.setProperty('--y', `${y / distance * 45}%`);
+  });
+</script>
+
+<style>
+  @font-face { font-family: Caveat; src: url('/caveat.woff2'); font-weight: 400 700; font-display: swap; }
+  #top { --orange: #ff5024; background: var(--text); color: var(--bg); min-height: 100svh; display: flex; flex-direction: column; }
+  header, nav, a, .strip, .eyes, .hint { display: flex; align-items: center; }
+  header { width: min(89%, 1360px); margin: 0 auto; padding-top: 28px; justify-content: space-between; }
+  nav { gap: 36px; font-size: 15px; font-weight: 700; }
+  a { text-decoration: none; min-height: 44px; gap: 8px; }
+  nav span :global(svg) { display: block; width: 19px; height: 19px; filter: brightness(0); }
+  .brand { font-size: 26px; font-weight: 800; letter-spacing: -.065em; }
+  .brand i { display: flex; gap: 3px; background: var(--bg); padding: 5px 9px; rotate: -7deg; border-radius: 3px; }
+  .brand i::before, .brand i::after { content: ''; width: 8px; height: 13px; border-radius: 50%; background: radial-gradient(ellipse 3px 4px at 65% 55%, black 90%, white); }
+  .intro { text-align: center; margin: auto; padding: 56px 0 70px; }
+  h1 { font-size: min(13.8vw, 20vh, 205px); line-height: 1; letter-spacing: -.065em; word-spacing: .04em; }
+  button { cursor: pointer; }
+  .sample { display: grid; position: relative; margin: 1.6em auto 0; width: min(69vw, 102vh, 1050px); aspect-ratio: 5.8; border: none; padding: 0; background: transparent; color: inherit; container-type: inline-size; }
+  .strip, #address { grid-area: 1/1; }
+  #address { align-self: center; font: 800 9.5cqw/1 var(--body); letter-spacing: -.055em; }
+  .strip { justify-content: space-between; padding: 0 4.5%; background: var(--bg); color: var(--orange); rotate: -3deg; border-radius: .6cqw; clip-path: inset(0 -1%); transition: clip-path .3s var(--snap), rotate .25s var(--snap); }
+  .strip svg { width: 10.3%; }
+  .eyes { width: 19%; gap: 4%; rotate: 3deg; }
+  .eyes i { display: grid; place-items: center; width: 48%; aspect-ratio: .66; background: white; border-radius: 50%; }
+  .eyes i::after { content: ''; width: 49%; height: 52%; border-radius: 50%; background: var(--bg); translate: var(--x, 35%) var(--y, -15%); }
+  .sample:hover .strip { rotate: -1deg; }
+  .sample[aria-expanded=true] .strip { clip-path: inset(0 100% 0 0); }
+  .hint { position: absolute; top: 98%; left: 86%; gap: 5px; white-space: nowrap; font: 650 clamp(21px, 2.1vw, 34px)/1 Caveat; rotate: -7deg; }
+  .hint svg { width: 7cqw; margin-top: -5cqw; }
+  p { font-size: clamp(18px, 1.48vw, 22px); letter-spacing: -.026em; line-height: 1.48; font-weight: 550; max-width: 50ch; margin: clamp(58px, 7vh, 90px) auto 28px; text-wrap: balance; }
+  .btn { background: var(--orange); color: #120f0a; font-weight: 800; border-radius: 100px; height: 56px; padding-inline: 27px; }
+  .btn:hover { background: var(--bg); color: var(--text); }
+  .demo { width: fit-content; margin: 9px auto 0; font-weight: 700; font-size: 15px; }
+  nav a:hover, .demo:hover { text-decoration: underline; text-underline-offset: 5px; }
+  :focus-visible { outline-color: #ab310c; }
+  @media(max-width: 900px) {
+    .intro { width: 100%; }
+    h1 { font-size: 16vw; }
+    .sample { width: 89vw; aspect-ratio: 4.6; margin-top: 16px; }
+    .hint { top: 113%; left: auto; right: 4%; }
+    .hint svg { width: 10cqw; margin-top: -6cqw; }
+    p { width: 88%; margin-top: 76px; }
+    nav { gap: 18px; font-size: 14px; }
+    nav a:first-child { display: none; }
+    header { padding-top: 12px; }
+    .brand { font-size: 21px; }
+  }
+</style>

@@ -1,31 +1,32 @@
+@font-face { font-family: Manrope; src: url('/manrope.woff2'); font-weight: 400 800; font-display: swap; }
 :root {
-  --bg: #0a0a09;
-  --bg-2: #121211;
-  --card: #161615;
-  --well: #222120;
-  --well-2: #2d2b2a;
+  --bg: #141311;
+  --bg-2: #221f1c;
+  --card: #262321;
+  --well: #36312c;
+  --well-2: #655d54;
   --line: rgba(255, 245, 235, 0.09);
   --line-2: rgba(255, 245, 235, 0.18);
-  --text: #f1ede8;
-  --text-2: #bdb7b1;
-  --text-3: #8f8984;
-  --mint: #8fd6b4;
-  --mint-ink: #0c1d15;
-  --mint-soft: rgba(143, 214, 180, 0.13);
-  --red: #ff5a46;
+  --text: #fff9ec;
+  --text-2: #e1dcd3;
+  --text-3: #c3b9ad;
+  --mint: #ff754f;
+  --mint-ink: #141311;
+  --mint-soft: #ff754f20;
+  --red: #ffaa99;
   --amber: #f0cf8a;
   --blue: #9cc3f5;
-  --display: 'Bricolage Grotesque', 'Hanken Grotesk', system-ui, sans-serif;
-  --body: 'Hanken Grotesk', system-ui, sans-serif;
+  --display: Manrope, sans-serif;
+  --body: Manrope, sans-serif;
   /* Hard in, no float: what the launch film does on every hit. */
   --snap: cubic-bezier(0.2, 0.9, 0.1, 1);
-  --radius: 6px;
-  --page: 1240px;
+  --radius: 10px;
+  --page: 1100px;
   color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   background: var(--bg);
@@ -45,13 +46,13 @@ code, kbd { font-family: var(--body); font-weight: 600; font-variant-numeric: ta
 .wrap { width: 100%; max-width: var(--page); margin: 0 auto; padding: 0 32px; }
 @media (max-width: 640px) { .wrap { padding: 0 18px; } }
 
-.section { padding: 160px 0 0; }
+.section { padding: 84px 0 0; }
 @media (max-width: 760px) { .section { padding-top: 104px; } }
 .eyebrow { font-size: 15px; color: var(--text-3); margin-bottom: 22px; }
 .section-head { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); column-gap: 64px; align-items: end; }
 .section-head .section-lede { margin-top: 0; padding-bottom: 10px; }
 @media (max-width: 860px) { .section-head { display: block; } .section-head .section-lede { margin-top: 20px; padding-bottom: 0; } }
-.section-title { font-size: clamp(44px, 7vw, 96px); line-height: 0.92; letter-spacing: -0.045em; max-width: 12ch; }
+.section-title { font: 800 clamp(42px, 5vw, 68px)/1 var(--body); letter-spacing: -0.065em; text-wrap: balance; }
 .section-lede { color: var(--text-2); font-size: 18px; max-width: 52ch; margin-top: 20px; }
 
 /* A masked value, the way the extension writes it into the page. */
@@ -78,18 +79,11 @@ code, kbd { font-family: var(--body); font-weight: 600; font-variant-numeric: ta
 .btn-ghost { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1.5px var(--line-2); }
 .btn-ghost:hover { box-shadow: inset 0 0 0 1.5px var(--text); }
 
-/* Reveal: things land, they don't drift in. */
-.js .reveal { opacity: 0; }
-.js .reveal.in { animation: land 0.32s var(--snap) both; }
-@keyframes land { from { opacity: 0; transform: translateY(26px) scale(1.02); } 40% { opacity: 1; } to { opacity: 1; transform: none; } }
 /* The redaction hit: a masked value punches in where the raw one was. */
 @keyframes punch { from { transform: scale(1.3); } to { transform: none; } }
-@keyframes squash { to { transform: scale(0.94, 1.04); opacity: 0.5; } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
-  .js .reveal, .js .reveal.in { opacity: 1; animation: none; }
 }
-@media print { .js .reveal { opacity: 1; animation: none; } }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
