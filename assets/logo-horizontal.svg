@@ -1,6 +1,6 @@
 <svg width="1200" height="360" viewBox="0 0 1200 360" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect width="1200" height="360" rx="48" fill="#0a0a09"/>
-  <image href="./logo.png" x="48" y="48" width="264" height="264" preserveAspectRatio="xMidYMid meet"/>
-  <text x="352" y="196" fill="#F1EDE8" font-family="'Bricolage Grotesque', 'Hanken Grotesk', system-ui, sans-serif" font-size="128" font-weight="800" letter-spacing="-5">MailHush <tspan fill="#8FD6B4">2.0</tspan></text>
-  <text x="358" y="262" fill="#BDB7B1" font-family="'Hanken Grotesk', system-ui, sans-serif" font-size="34" font-weight="500">Share your screen. Not your data.</text>
+  <rect width="1200" height="360" rx="48" fill="#fff9ec"/>
+  <image href="./icon.png" x="48" y="48" width="264" height="264" preserveAspectRatio="xMidYMid meet"/>
+  <text x="352" y="196" fill="#141311" font-family="Manrope, system-ui, sans-serif" font-size="144" font-weight="800" letter-spacing="-8">MailHush</text>
+  <text x="358" y="262" fill="#141311" font-family="Manrope, system-ui, sans-serif" font-size="36" font-weight="500">Share your screen. Hide sensitive text.</text>
 </svg>

@@ -1,4 +1,14 @@
 <svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect width="512" height="512" rx="128" fill="#121110"/>
-  <image href="./logo.png" x="32" y="32" width="448" height="448" preserveAspectRatio="xMidYMid meet"/>
+  <rect width="512" height="512" rx="112" fill="#ff5024"/>
+  <g transform="rotate(-7 256 256)">
+    <rect x="42" y="107" width="428" height="298" rx="32" fill="#141311"/>
+    <g fill="white">
+      <ellipse cx="171" cy="256" rx="76" ry="115"/>
+      <ellipse cx="341" cy="256" rx="76" ry="115"/>
+    </g>
+    <g fill="#141311">
+      <ellipse cx="195" cy="247" rx="39" ry="60"/>
+      <ellipse cx="365" cy="247" rx="39" ry="60"/>
+    </g>
+  </g>
 </svg>
