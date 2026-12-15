@@ -20,7 +20,7 @@ import {
 
 import { styles } from "./styles"
 
-const logoUrl = new URL("../../assets/logo.png", import.meta.url).href
+const logoUrl = new URL("../../assets/icon.png", import.meta.url).href
 const browserApi = (globalThis as typeof globalThis & { browser?: typeof chrome }).browser ?? chrome
 
 const sampleText = `Contact jane.doe@example.com or +48 601 234 567.
