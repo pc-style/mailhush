@@ -1,6 +1,6 @@
 # MailHush Chrome Web Store listing
 
-Last updated: 2026-12-12
+Last updated: 2026-12-15
 
 ## Store listing
 
@@ -25,4 +25,4 @@ The extension processes page content locally and sends no data to a server. The 
 
 ## Version history
 
-Unreleased: new toolbar icon, popup and settings colors for light and dark themes. No changes to permissions or masking behavior.
+2.0.3 (2026-12-15): new toolbar icon, popup and settings colors for light and dark themes. No changes to permissions or masking behavior.
