@@ -45,7 +45,12 @@ Its output is `website/why/dist/`. To deploy it, connect `website/why` to a host
 
 ## Release automation
 
-Tags matching `v*` trigger `.github/workflows/release.yml`, which builds both packages and attaches them to a GitHub Release. Store submission occurs only when the repository's `SUBMIT_KEYS` secret contains valid JSON in the [bpp keys format](https://raw.githubusercontent.com/PlasmoHQ/bpp/v3/keys.schema.json). A `firefox` block (`apiKey`, `apiSecret`) uploads the Firefox package to AMO through PlasmoHQ/bpp. A `chrome` block (`extId`, `clientId`, `clientSecret`, `refreshToken`) uploads the Chrome package through the Chrome Web Store V2 API and submits it for review; it publishes automatically once approved. Each store is skipped when its block is missing. The workflow never requires that secret for ordinary builds, and contributors should not put publishing credentials in source archives or local files.
+Tags matching `v*` trigger `.github/workflows/release.yml`, which builds both packages and attaches them to a GitHub Release. Each store uses a separate GitHub Actions repository secret. A missing secret skips only that store on a normal release.
+
+- `SUBMIT_KEYS` supplies the `chrome` object (`extId`, `clientId`, `clientSecret`, `refreshToken`) for Chrome Web Store V2. Chrome publishes automatically after approval. Any old `firefox` object here is ignored.
+- `FIREFOX_SUBMIT_KEYS` contains only a `firefox` object in [bpp format](https://raw.githubusercontent.com/PlasmoHQ/bpp/v3/keys.schema.json). Use the [Mozilla JWT issuer and secret](https://addons.mozilla.org/en-US/developers/addon/api/key/) as `apiKey` and `apiSecret` respectively.
+
+To retry only Firefox, run the Release workflow on `main`, select `firefox_only` and enter the existing tag (for example, `v2.0.3`). This downloads the published Firefox ZIP without rebuilding, replacing the release or submitting Chrome. Never put credentials in source archives or local files.
 
 ---
 

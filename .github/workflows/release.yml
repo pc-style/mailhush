@@ -6,6 +6,10 @@ on:
             - "v*"
     workflow_dispatch:
         inputs:
+            firefox_only:
+                description: "Retry Firefox using the ZIP from an existing GitHub release"
+                type: boolean
+                default: false
             tag_name:
                 description: "Tag name (e.g. v1.1.1). If empty, uses the current tag or version from package.json"
                 required: false
@@ -28,9 +32,11 @@ jobs:
                   bun-version: latest
 
             - name: Install Dependencies
+              if: ${{ !inputs.firefox_only }}
               run: bun install
 
             - name: Build Extension
+              if: ${{ !inputs.firefox_only }}
               run: |
                   bun run build && bun run package
                   bun run build:firefox && bun run package:firefox
@@ -38,9 +44,12 @@ jobs:
             - name: Determine Tag Name
               id: tag
               shell: bash
+              env:
+                  TAG_NAME: ${{ inputs.tag_name }}
               run: |
-                  if [ -n "${{ github.event.inputs.tag_name }}" ]; then
-                    echo "tag=${{ github.event.inputs.tag_name }}" >> "$GITHUB_OUTPUT"
+                  if [ -n "$TAG_NAME" ]; then
+                    [[ "$TAG_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || exit 1
+                    echo "tag=$TAG_NAME" >> "$GITHUB_OUTPUT"
                   elif [[ "${GITHUB_REF}" == refs/tags/* ]]; then
                     echo "tag=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
                   else
@@ -49,6 +58,7 @@ jobs:
                   fi
 
             - name: Create GitHub Release
+              if: ${{ !inputs.firefox_only }}
               uses: softprops/action-gh-release@v2
               with:
                   tag_name: ${{ steps.tag.outputs.tag }}
@@ -57,24 +67,35 @@ jobs:
                       build/firefox-mv2-prod.zip
                   generate_release_notes: true
 
+            - name: Download released Firefox package
+              if: ${{ inputs.firefox_only }}
+              env:
+                  GH_TOKEN: ${{ github.token }}
+                  TAG: ${{ steps.tag.outputs.tag }}
+              run: gh release download "$TAG" --pattern firefox-mv2-prod.zip --dir build
+
             - name: Check publish prerequisites
               id: publish_check
               env:
-                  SUBMIT_KEYS: ${{ secrets.SUBMIT_KEYS }}
+                  CHROME_KEYS: ${{ !inputs.firefox_only && secrets.SUBMIT_KEYS || '' }}
+                  FIREFOX_KEYS: ${{ secrets.FIREFOX_SUBMIT_KEYS }}
+                  FIREFOX_ONLY: ${{ inputs.firefox_only }}
               shell: bash
               run: |
-                  if [ -z "$SUBMIT_KEYS" ]; then
-                    echo "::warning title=Store publish skipped::SUBMIT_KEYS secret is empty — skipping store uploads. Add the SUBMIT_KEYS repo secret to enable auto-publishing."
-                  elif ! jq -e . >/dev/null 2>&1 <<<"$SUBMIT_KEYS"; then
-                    echo "::warning title=Store publish skipped::SUBMIT_KEYS is set but is not valid JSON — skipping store uploads."
+                  if [[ "$FIREFOX_ONLY" != true ]]; then
+                    if jq -e '.chrome' <<<"$CHROME_KEYS" >/dev/null 2>&1; then
+                      echo 'chrome=true' >> "$GITHUB_OUTPUT"
+                    else
+                      echo '::warning::Chrome skipped: missing or invalid SUBMIT_KEYS.chrome'
+                    fi
+                  fi
+                  if jq -e '.firefox | [.apiKey, .apiSecret] | all(type == "string" and length > 0)' <<<"$FIREFOX_KEYS" >/dev/null 2>&1; then
+                    echo 'firefox=true' >> "$GITHUB_OUTPUT"
+                  elif [[ "$FIREFOX_ONLY" == true ]]; then
+                    echo '::error::Missing or invalid FIREFOX_SUBMIT_KEYS'
+                    exit 1
                   else
-                    for store in chrome firefox; do
-                      if jq -e ".$store" >/dev/null <<<"$SUBMIT_KEYS"; then
-                        echo "$store=true" >> "$GITHUB_OUTPUT"
-                      else
-                        echo "::warning title=Store publish skipped::SUBMIT_KEYS has no $store keys — skipping the $store upload."
-                      fi
-                    done
+                    echo '::warning::Firefox skipped: missing or invalid FIREFOX_SUBMIT_KEYS'
                   fi
 
             # bpp v3 only speaks the Chrome Web Store V1 API, which Google retired on
@@ -114,7 +135,7 @@ jobs:
               if: ${{ steps.publish_check.outputs.firefox == 'true' }}
               uses: PlasmoHQ/bpp@v3
               with:
-                  keys: ${{ secrets.SUBMIT_KEYS }}
+                  keys: ${{ secrets.FIREFOX_SUBMIT_KEYS }}
                   firefox-file: build/firefox-mv2-prod.zip
 
             - name: Confirm Firefox publish
